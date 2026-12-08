@@ -6,3 +6,4 @@ node_modules
 src/defaults.json
 src/locales.json
 manifest.xml
+/configs/ipip.ch

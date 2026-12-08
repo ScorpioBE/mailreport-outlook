@@ -57,7 +57,7 @@ export async function sendSMTPReport(
   lucyClientID: number | null = null,
   message: Message,
   additionalHeaders: { [key: string]: string },
-  comment: string | null = null
+  comment: string | null = null, linkAttachmentOpened: string
 ) {
   let bodyXML = "",
     commentBody = "",
@@ -65,16 +65,16 @@ export async function sendSMTPReport(
     lucyCIBody = "";
   switch (message.previewType) {
     case BodyType.PLAIN:
-      commentBody = comment !== null ? `X-More-Analysis: True\n${comment}\n` : "";
+      commentBody = `LinkClickedOrAttachmentOpened: ${linkAttachmentOpened}\nComment:\n${comment}\n`;
       lucyClientBody = lucyClientID !== null ? `X-Lucy-Client: ${lucyClientID}\n` : "";
       lucyCIBody = lucyClientID !== null ? `X-CI-Report: True\n` : "";
       bodyXML = `<t:Body BodyType="Text">${lucyClientBody}${commentBody}${lucyCIBody}${objToStr(additionalHeaders, "\n")}\n\n-----Original Message-----\nFrom: ${message.from}\nSent: ${message.date.toString()}\nTo: ${message.to}\nSubject: ${message.subject}\n\n${message.preview}\r\n</t:Body>`;
       break;
     case BodyType.HTML:
-      commentBody = comment !== null ? `X-More-Analysis: True<br />${comment}<br />` : "";
+      commentBody = `LinkClickedOrAttachmentOpened: ${linkAttachmentOpened}<br />Comment:<br />${comment}<br />`;
       lucyClientBody = lucyClientID !== null ? `X-Lucy-Client: ${lucyClientID}<br />` : "";
       lucyCIBody = lucyClientID !== null ? `X-CI-Report: True<br />` : "";
-      bodyXML = `<t:Body BodyType="HTML"><![CDATA[${lucyClientBody}${commentBody}${lucyCIBody}${objToStr(additionalHeaders, "<br />")}<br /><br />From: ${encodeHTML(message.from)}<br />Sent: ${encodeHTML(message.date.toString())}<br />To: ${encodeHTML(message.to)}<br />Subject: ${encodeHTML(message.subject)}<br /><br />${message.preview}]]></t:Body>`;
+      bodyXML = `<t:Body BodyType="HTML"><![CDATA[${lucyClientBody}${commentBody}${lucyCIBody}${objToStr(additionalHeaders, "<br />")}<br /><br />From: ${encodeHTML(message.from)}<br />Sent: ${encodeHTML(message.date.toString())}<br />To: ${encodeHTML(message.to)}<br />Subject: ${encodeHTML(message.subject)}<br /><br />${objToStr(message.headers, "<br />")}]]></t:Body>`;
       break;
   }
   console.log("Reporting selected mail via SMTP as ", message.reporter, " to ", destination);
@@ -92,7 +92,7 @@ export async function sendSMTPReport(
     `          ${bodyXML}` +
     "          <t:Attachments>" +
     "            <t:FileAttachment>" +
-    `              <t:Name>email.eml</t:Name>` +
+    `              <t:Name>email.txt</t:Name>` +
     "              <t:ContentType>application/octet-stream</t:ContentType>" +
     `              <t:Content>${message.raw}</t:Content>` +
     "            </t:FileAttachment>" +

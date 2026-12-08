@@ -32,6 +32,8 @@
     "reportCommentJunk": "It will then be moved to your junk folder.",
     "reportCommentTrash": "It will then be deleted.",
     "reportCommentPlaceholder": "Optional comment",
+	"reportLinkAttachmentOpenedPrompt": "Did you click on a link or an attachment in this E-Mail?",
+	"reportLinkAttachmentOpenedCheckboxLabel": "Yes",
     "reportHeader": "Report as phishing/fraud",
     "reportSubmit": "Send report",
     "reportWait": "Sending report",

@@ -132,7 +132,7 @@ async function sendHTTPReport(
   if (lastSendException !== null) throw lastSendException;
 }
 
-export async function reportFraud(mail: Office.MessageRead, comment: string): Promise<ReportResult> {
+export async function reportFraud(mail: Office.MessageRead, comment: string, linkAttachmentOpened: string): Promise<ReportResult> {
   let message: Message,
     isSimulation: boolean,
     settings: Settings,
@@ -165,7 +165,7 @@ export async function reportFraud(mail: Office.MessageRead, comment: string): Pr
         settings.lucy_client_id,
         message,
         additionalHeaders,
-        parsedComment
+        parsedComment, linkAttachmentOpened
       );
     }
     if (isSimulation)
@@ -200,7 +200,7 @@ export async function reportSpam(mail: Office.MessageRead): Promise<ReportResult
     let subject = "Spam Report";
     if (settings.smtp_use_expressive_subject) subject += `: ${message.subject}`;
     await sendSMTPReport(settings.smtp_to, subject, settings.lucy_client_id, message, additionalHeaders, null);
-    return new ReportResult(ReportResultStatus.SUCCESS, MoveMessageStatus.PENDING, ReportAction.JUNK);
+    return new ReportResult(ReportResultStatus.SUCCESS, MoveMessageStatus.PENDING, settings.report_action);
   } catch (err) {
     const result = new ReportResult(ReportResultStatus.ERROR, MoveMessageStatus.NONE, ReportAction.KEEP);
     result.diagnosis = err.toString();

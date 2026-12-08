@@ -11,8 +11,9 @@ import { applyTheme, fixTaskPanePadding, showView, sleep } from "../utils";
 async function handleFraudReport() {
   showView("#mailreport-fraud-pending");
   const comment = (<HTMLTextAreaElement>document.getElementById("reportComment")).value,
+    linkAttachmentOpened = (<HTMLTextAreaElement>document.getElementById("reportLinkAttachmentOpened")).checked,
     mail = Office.context.mailbox.item,
-    reportResult = await reportFraud(mail, comment);
+    reportResult = await reportFraud(mail, comment, linkAttachmentOpened);
   switch (reportResult.reportStatus) {
     case ReportResultStatus.SUCCESS:
       showView("#mailreport-fraud-success");

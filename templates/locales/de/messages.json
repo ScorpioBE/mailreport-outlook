@@ -32,6 +32,8 @@
     "reportCommentJunk": "Sie wird anschließend in Ihr Junk-Verzeichnis verschoben.",
     "reportCommentTrash": "Sie wird anschließend gelöscht.",
     "reportCommentPlaceholder": "Kommentar (optional)",
+	"reportLinkAttachmentOpenedPrompt": "Haben Sie auf einen Link oder einen Anhang dieser E-Mail geklickt?",
+	"reportLinkAttachmentOpenedCheckboxLabel": "Ja",
     "reportHeader": "Als Phishing/Betrug melden",
     "reportSubmit": "Meldung abschicken",
     "reportWait": "Melde",
